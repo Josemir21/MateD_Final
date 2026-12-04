@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cupido Matemático: ¿Match o Crash?</title>
+  <!-- SweetAlert2 CDN oficial para alertas y modal de resultado -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    /* Estilos generales: diseño limpio, centrado y tonos cálidos */
+    :root {
+      --fondo: #fff5f2;
+      --tarjeta: #ffffff;
+      --principal: #ff6b81;
+      --principal-hover: #e85a70;
+      --texto: #4a2f2f;
+      --borde: #ffd6dc;
+      --suave: #fff0f3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #fff8f6 0%, var(--fondo) 100%);
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 760px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(255, 107, 129, 0.12);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: #d94f68;
+    }
+
+    .subtitulo {
+      margin: 0 0 28px;
+      color: #7a5a5a;
+      font-size: 1rem;
+    }
+
+    .secciones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .tarjeta {
+      background: var(--suave);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .tarjeta h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .campos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #f0b8c2;
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--principal);
+      box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.15);
+    }
+
+    .btn {
+      background: var(--principal);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: var(--principal-hover); }
+    .btn:active { transform: scale(0.98); }
+
+    .nota {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #8a6767;
+    }
+
+    @media (max-width: 480px) {
+      .contenedor { padding: 22px; }
+      .campos { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <h1>💘 Cupido Matemático: ¿Match o Crash? 💘</h1>
+    <p class="subtitulo">Juego 100% divertido, 0% ciencia exacta. No demandar a Cupido por resultados inesperados. 😄</p>
+
+    <form id="formCompatibilidad" novalidate>
+      <div class="secciones">
+        <!-- Sección: fecha del usuario -->
+        <section class="tarjeta">
+          <h2>✨ Tu fecha de nacimiento</h2>
+          <div class="campos">
+            <div>
+              <label for="tuDia">Día</label>
+              <input id="tuDia" name="tuDia" type="text" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="off">
+            </div>
+            <div>
+              <label for="tuMes">Mes</label>
+              <input id="tuMes" name="tuMes" type="text" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="off">
+            </div>
+            <div>
+              <label for="tuAnio">Año</label>
+              <input id="tuAnio" name="tuAnio" type="text" inputmode="numeric" maxlength="4" placeholder="AAAA" autocomplete="off">
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección: fecha del crush -->
+        <section class="tarjeta">
+          <h2>💞 La fecha de nacimiento de tu crush</h2>
+          <div class="campos">
+            <div>
+              <label for="crushDia">Día</label>
+              <input id="crushDia" name="crushDia" type="text" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="off">
+            </div>
+            <div>
+              <label for="crushMes">Mes</label>
+              <input id="crushMes" name="crushMes" type="text" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="off">
+            </div>
+            <div>
+              <label for="crushAnio">Año</label>
+              <input id="crushAnio" name="crushAnio" type="text" inputmode="numeric" maxlength="4" placeholder="AAAA" autocomplete="off">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <button type="submit" class="btn">Calcular compatibilidad 💌</button>
+      <p class="nota">Ingresa fechas válidas y deja que el azar haga de Cupido.</p>
+    </form>
+  </main>
+
+  <script>
+    // Referencias al formulario y campos
+    const form = document.getElementById('formCompatibilidad');
+
+    // Valida una fecha completa y muestra errores con SweetAlert2
+    function validarFecha(diaStr, mesStr, anioStr, etiqueta) {
+      // Validación: campos vacíos
+      if (!diaStr || !mesStr || !anioStr) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Campos incompletos',
+          text: `Completa todos los campos de ${etiqueta}.`,
+          confirmButtonColor: '#ff6b81'
+        });
+        return null;
+      }
+
+      // Validación: solo números (sin letras ni símbolos)
+      const soloNumeros = /^\d+$/;
+      if (!soloNumeros.test(diaStr) || !soloNumeros.test(mesStr) || !soloNumeros.test(anioStr)) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Solo números',
+          text: `En ${etiqueta} solo se permiten números. Revisa día, mes y año.`,
+          confirmButtonColor: '#ff6b81'
+        });
+        return null;
+      }
+
+      const dia = Number(diaStr);
+      const mes = Number(mesStr);
+      const anio = Number(anioStr);
+
+      // Validación: día entre 01 y 31
+      if (dia < 1 || dia > 31) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Día inválido',
+          text: `El día de ${etiqueta} debe estar entre 01 y 31.`,
+          confirmButtonColor: '#ff6b81'
+        });
+        return null;
+      }
+
+      // Validación: mes entre 01 y 12
+      if (mes < 1 || mes > 12) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Mes inválido',
+          text: `El mes de ${etiqueta} debe estar entre 01 y 12.`,
+          confirmButtonColor: '#ff6b81'
+        });
+        return null;
+      }
+
+      // Validación: año de 4 dígitos entre 1920 y 2026
+      if (anioStr.length !== 4 || anio < 1920 || anio > 2026) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Año inválido',
+          text: `El año de ${etiqueta} debe tener 4 dígitos y estar entre 1920 y 2026.`,
+          confirmButtonColor: '#ff6b81'
+        });
+        return null;
+      }
+
+      return { dia, mes, anio };
+    }
+
+    // Devuelve icono y mensaje según el porcentaje obtenido
+    function obtenerVeredicto(porcentaje) {
+      if (porcentaje < 30) {
+        return {
+          icono: 'error',
+          titulo: 'Crash detectado 🚧',
+          mensaje: 'Cupido tropezó con el cable del Wi-Fi. Mejor mantengan la amistad... o cambien la contraseña del corazón.'
+        };
+      }
+      if (porcentaje <= 70) {
+        return {
+          icono: 'warning',
+          titulo: 'Match en veremos 🤔',
+          mensaje: 'Hay chispa, pero también humo. Con café, paciencia y buenos memes, esto puede despegar.'
+        };
+      }
+      return {
+        icono: 'success',
+        titulo: '¡Super Match! 💖',
+        mensaje: 'Las estrellas, los números y hasta la calculadora aprueban este romance. ¡Cupido pide aumento!'
+      };
+    }
+
+    // Maneja el envío del formulario
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // Evita recargar la página
+
+      // Obtiene y limpia los valores ingresados
+      const tuDia = document.getElementById('tuDia').value.trim();
+      const tuMes = document.getElementById('tuMes').value.trim();
+      const tuAnio = document.getElementById('tuAnio').value.trim();
+      const crushDia = document.getElementById('crushDia').value.trim();
+      const crushMes = document.getElementById('crushMes').value.trim();
+      const crushAnio = document.getElementById('crushAnio').value.trim();
+
+      // Valida ambas fechas antes de calcular
+      const tuFecha = validarFecha(tuDia, tuMes, tuAnio, 'tu fecha de nacimiento');
+      if (!tuFecha) return;
+
+      const crushFecha = validarFecha(crushDia, crushMes, crushAnio, 'la fecha de nacimiento de tu crush');
+      if (!crushFecha) return;
+
+      // Genera un porcentaje aleatorio entre 0% y 100%
+      const porcentaje = Math.floor(Math.random() * 101);
+      const veredicto = obtenerVeredicto(porcentaje);
+
+      // Muestra el resultado en un modal atractivo de SweetAlert2
+      Swal.fire({
+        icon: veredicto.icono,
+        title: veredicto.titulo,
+        html: `
+          <p style="font-size:2.2rem; margin:10px 0; font-weight:700; color:#d94f68;">${porcentaje}% de compatibilidad</p>
+          <p style="margin:0; color:#5a4444;">${veredicto.mensaje}</p>
+        `,
+        confirmButtonText: 'Probar otra vez 🔄',
+        confirmButtonColor: '#ff6b81',
+        background: '#fffaf9'
+      });
+    });
+  </script>
+</body>
+</html>
